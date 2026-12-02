@@ -3,10 +3,30 @@ import styled from "styled-components";
 import { theme } from "../../styles/theme";
 import TestimonialsContent from "../../content/Testimonials.json";
 import { getLanguage } from "../../translation";
-import { Container, Section, SectionHeader, Grid } from "../ui/layout";
+import { Container, Section, SectionHeader } from "../ui/layout";
 import Reveal from "../ui/Reveal";
 
-const { color, radius, shadow } = theme;
+const { color, radius, shadow, bp } = theme;
+
+/* Cards flow into columns (masonry), so any number of quotes of any
+   length fills the space without gaps or a stranded last card. */
+const Columns = styled.div`
+  columns: 3;
+  column-gap: 24px;
+
+  ${bp.lg} {
+    columns: 2;
+  }
+
+  ${bp.sm} {
+    columns: 1;
+  }
+
+  > div {
+    break-inside: avoid;
+    margin-bottom: 24px;
+  }
+`;
 
 interface Testimonial {
   quote: string;
@@ -17,7 +37,6 @@ interface Testimonial {
 
 const Quote = styled.figure`
   position: relative;
-  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -75,9 +94,9 @@ const Testimonials = () => {
         <Reveal>
           <SectionHeader eyebrow={t("testimonialsEyebrow")} title={<span id="testimonials-title">{t("testimonialsTitle")}</span>} center />
         </Reveal>
-        <Grid $cols={Math.min(items.length, 3)} $gap="24px">
+        <Columns>
           {items.map((item, i) => (
-            <Reveal key={item.name + i} delay={i * 90}>
+            <Reveal key={item.name + i} delay={(i % 3) * 90}>
               <Quote>
                 <blockquote>
                   <p>{item.quote}</p>
@@ -89,7 +108,7 @@ const Testimonials = () => {
               </Quote>
             </Reveal>
           ))}
-        </Grid>
+        </Columns>
       </Container>
     </Section>
   );
