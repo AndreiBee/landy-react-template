@@ -67,5 +67,10 @@
   "testimonialsTitle": "What our clients say",
   "ratingLabel": "Rated {{rating}} out of 5",
   "pauseTestimonials": "Pause",
-  "playTestimonials": "Play"
+  "playTestimonials": "Play",
+  "carousel": "carousel",
+  "slide": "slide",
+  "slideLabel": "Quote {{current}} of {{total}}",
+  "prevTestimonial": "Previous quote",
+  "nextTestimonial": "Next quote"
 }

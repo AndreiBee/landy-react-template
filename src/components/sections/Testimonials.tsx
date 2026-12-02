@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import styled, { css, keyframes } from "styled-components";
+import styled from "styled-components";
 import { theme } from "../../styles/theme";
 import TestimonialsContent from "../../content/Testimonials.json";
 import { getLanguage } from "../../translation";
 import { Container, Section, SectionHeader } from "../ui/layout";
 import Reveal from "../ui/Reveal";
+import Icon from "../ui/Icon";
 
 const { color, radius, shadow, bp } = theme;
 
@@ -17,74 +18,44 @@ interface Testimonial {
   company?: string;
 }
 
-const CARD_WIDTH = 360;
-const CARD_WIDTH_SM = 290;
-const GAP = 24;
-const SECONDS_PER_CARD = 7;
+const INTERVAL_MS = 5000; // time each quote stays in the centre
 
-// The track holds the quotes twice; moving it by exactly one copy (half its
-// width) and starting again makes the loop seamless.
-const scroll = keyframes`
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-`;
-
-const Viewport = styled.div`
+/*
+ * All cards sit in the same grid cell (so the stage is as tall as the
+ * tallest quote) and are moved sideways relative to the centre:
+ * offset 0 = centre, ±1 = the half-visible neighbours, the rest hidden.
+ */
+const Stage = styled.div`
   position: relative;
+  display: grid;
+  justify-items: center;
   overflow: hidden;
-  padding: 8px 0 16px;
-  /* fade the edges so cards glide in and out */
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-
-  @media (prefers-reduced-motion: reduce) {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    mask-image: none;
-  }
-`;
-
-const Track = styled.ul<{ $count: number; $paused: boolean }>`
-  list-style: none;
-  display: flex;
-  width: max-content;
-  margin: 0;
-  padding: 0;
-  animation: ${scroll} ${({ $count }) => $count * SECONDS_PER_CARD}s linear infinite;
-  ${({ $paused }) =>
-    $paused &&
-    css`
-      animation-play-state: paused;
-    `}
-
-  /* stop while someone is reading or tabbing through the quotes */
-  ${Viewport}:hover &,
-  &:focus-within {
-    animation-play-state: paused;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`;
-
-const Item = styled.li`
-  display: flex;
-  width: ${CARD_WIDTH}px;
-  flex: none;
-  /* spacing as a margin (not flex gap) so both copies are exactly equal
-     in width and the loop has no jump */
-  margin-right: ${GAP}px;
-  scroll-snap-align: start;
+  padding: 12px 0 20px;
+  touch-action: pan-y;
+  --gap: 28px;
+  /* soften the cut-off neighbours at the edges */
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
 
   ${bp.sm} {
-    width: ${CARD_WIDTH_SM}px;
+    --gap: 12px;
+    mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
   }
+`;
 
-  /* the duplicate set exists only for the animation */
-  @media (prefers-reduced-motion: reduce) {
-    &[aria-hidden="true"] {
-      display: none;
-    }
+const Slide = styled.div<{ $offset: number }>`
+  grid-area: 1 / 1;
+  display: flex;
+  width: min(580px, 74vw);
+  transform: translateX(calc(${({ $offset }) => $offset} * (100% + var(--gap))))
+    scale(${({ $offset }) => ($offset === 0 ? 1 : 0.92)});
+  opacity: ${({ $offset }) => ($offset === 0 ? 1 : Math.abs($offset) === 1 ? 0.45 : 0)};
+  transition: transform 0.8s cubic-bezier(0.22, 0.7, 0.2, 1), opacity 0.8s ease;
+  cursor: ${({ $offset }) => (Math.abs($offset) === 1 ? "pointer" : "default")};
+  pointer-events: ${({ $offset }) => (Math.abs($offset) <= 1 ? "auto" : "none")};
+
+  /* narrower on phones so the neighbours still peek in at the sides */
+  ${bp.sm} {
+    width: 70vw;
   }
 `;
 
@@ -95,18 +66,18 @@ const Quote = styled.figure`
   gap: 18px;
   width: 100%;
   margin: 0;
-  padding: 28px 26px 26px;
+  padding: clamp(26px, 4vw, 40px) clamp(22px, 4vw, 40px) clamp(24px, 3vw, 32px);
   border-radius: ${radius.lg};
   background: #fff;
   border: 1px solid ${color.line};
-  box-shadow: ${shadow.sm};
+  box-shadow: ${shadow.md};
 
   &::before {
     content: "“";
     position: absolute;
-    top: 6px;
-    right: 22px;
-    font-size: 5rem;
+    top: 8px;
+    right: 26px;
+    font-size: 6rem;
     line-height: 1;
     font-weight: 800;
     color: ${color.tint};
@@ -115,7 +86,7 @@ const Quote = styled.figure`
   blockquote {
     position: relative;
     margin: 0;
-    font-size: 1.02rem;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
     line-height: 1.7;
     color: ${color.ink};
   }
@@ -129,7 +100,7 @@ const Quote = styled.figure`
   figcaption strong {
     display: block;
     color: ${color.ink};
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
 `;
 
@@ -140,42 +111,68 @@ const Stars = styled.div`
   color: #f5a524;
 
   svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
 `;
 
 const Controls = styled.div`
   display: flex;
   justify-content: center;
-  margin-top: 8px;
-
-  @media (prefers-reduced-motion: reduce) {
-    display: none;
-  }
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
 `;
 
-const PauseButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
+const RoundButton = styled.button`
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   border: 1px solid ${color.line};
   background: #fff;
-  font-size: 0.88rem;
-  font-weight: 650;
-  color: ${color.text};
+  color: ${color.brand};
   cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
 
   &:hover {
     border-color: ${color.brand};
-    color: ${color.brand};
+    background: ${color.tint};
   }
 
   svg {
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .flip {
+    transform: rotate(180deg);
+  }
+`;
+
+const Dots = styled.div`
+  display: flex;
+  gap: 8px;
+
+  button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: ${color.line};
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+
+  button[aria-current="true"] {
+    width: 22px;
+    background: ${color.brand};
+  }
+
+  ${bp.sm} {
+    display: none;
   }
 `;
 
@@ -208,17 +205,45 @@ const QuoteCard = ({ item }: { item: Testimonial }) => {
   );
 };
 
+/** Position of card i relative to the active one, wrapped to -n/2..n/2. */
+const offsetOf = (i: number, active: number, n: number) => {
+  let d = (((i - active) % n) + n) % n;
+  if (d > n / 2) d -= n;
+  return d;
+};
+
 /**
- * "What our clients say": an endless, slowly moving strip of real client
- * quotes from src/content/Testimonials.json (nothing is rendered while the
- * list is empty). It pauses on hover, on keyboard focus and with the
- * Pause button, and stays still for visitors who prefer reduced motion.
+ * "What our clients say": real client quotes from
+ * src/content/Testimonials.json in an endless, auto-advancing carousel. One
+ * quote sits in the centre with its neighbours half-visible on each side.
+ * Moves every few seconds; pauses on hover, keyboard focus, when the tab is
+ * hidden and via the Pause button. Arrows, dots, clicking a side quote and
+ * swiping also move it. Renders nothing while the list is empty.
  */
 const Testimonials = () => {
   const { t, i18n } = useTranslation();
-  const [paused, setPaused] = useState(false);
   const items = (TestimonialsContent[getLanguage(i18n.language)] ?? []) as Testimonial[];
-  if (items.length === 0) return null;
+  const n = items.length;
+
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false); // by the Pause button
+  const [held, setHeld] = useState(false); // hover or keyboard focus
+  const touchX = useRef<number | null>(null);
+
+  const go = useCallback((step: number) => setActive((a) => (((a + step) % n) + n) % n), [n]);
+
+  // Start from the first quote again when the language (and list) changes.
+  useEffect(() => setActive(0), [i18n.language]);
+
+  useEffect(() => {
+    if (paused || held || n < 2) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") go(1);
+    }, INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [paused, held, n, go]);
+
+  if (n === 0) return null;
 
   return (
     <Section $tone="tint" aria-labelledby="testimonials-title">
@@ -232,37 +257,88 @@ const Testimonials = () => {
         </Reveal>
       </Container>
 
-      <Viewport>
-        <Track $count={items.length} $paused={paused}>
-          {items.map((item, i) => (
-            <Item key={`a${i}`}>
-              <QuoteCard item={item} />
-            </Item>
-          ))}
-          {/* Second copy for the seamless loop; hidden from screen readers and keyboard. */}
-          {items.map((item, i) => (
-            <Item key={`b${i}`} aria-hidden="true">
-              <QuoteCard item={item} />
-            </Item>
-          ))}
-        </Track>
-      </Viewport>
+      <div
+        role="region"
+        aria-roledescription={t("carousel")}
+        aria-labelledby="testimonials-title"
+        onMouseEnter={() => setHeld(true)}
+        onMouseLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
+        }}
+      >
+        <Stage
+          aria-live={paused || held ? "polite" : "off"}
+          onTouchStart={(e) => {
+            touchX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            if (touchX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            touchX.current = null;
+            if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+          }}
+        >
+          {items.map((item, i) => {
+            const offset = offsetOf(i, active, n);
+            return (
+              <Slide
+                key={`${item.name}-${i}`}
+                $offset={offset}
+                role="group"
+                aria-roledescription={t("slide")}
+                aria-label={t("slideLabel", { current: i + 1, total: n })}
+                aria-hidden={offset !== 0}
+                onClick={() => offset !== 0 && go(offset)}
+              >
+                <QuoteCard item={item} />
+              </Slide>
+            );
+          })}
+        </Stage>
 
-      <Controls>
-        <PauseButton type="button" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
-          {paused ? (
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7 4.5v15l12.5-7.5z" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <rect x="6" y="4.5" width="4" height="15" rx="1" />
-              <rect x="14" y="4.5" width="4" height="15" rx="1" />
-            </svg>
-          )}
-          {paused ? t("playTestimonials") : t("pauseTestimonials")}
-        </PauseButton>
-      </Controls>
+        <Controls>
+          <RoundButton type="button" onClick={() => go(-1)} aria-label={t("prevTestimonial")}>
+            <Icon name="arrowRight" size={18} strokeWidth={2.2} className="flip" />
+          </RoundButton>
+          <RoundButton
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-pressed={paused}
+            aria-label={paused ? t("playTestimonials") : t("pauseTestimonials")}
+            title={paused ? t("playTestimonials") : t("pauseTestimonials")}
+          >
+            {paused ? (
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.5v15l12.5-7.5z" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4.5" width="4" height="15" rx="1" />
+                <rect x="14" y="4.5" width="4" height="15" rx="1" />
+              </svg>
+            )}
+          </RoundButton>
+          <RoundButton type="button" onClick={() => go(1)} aria-label={t("nextTestimonial")}>
+            <Icon name="arrowRight" size={18} strokeWidth={2.2} />
+          </RoundButton>
+        </Controls>
+
+        <Controls>
+          <Dots>
+            {items.map((item, i) => (
+              <button
+                key={`dot-${item.name}-${i}`}
+                type="button"
+                aria-label={t("slideLabel", { current: i + 1, total: n })}
+                aria-current={i === active}
+                onClick={() => setActive(i)}
+              />
+            ))}
+          </Dots>
+        </Controls>
+      </div>
     </Section>
   );
 };

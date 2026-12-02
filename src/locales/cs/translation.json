@@ -69,5 +69,10 @@
   "testimonialsTitle": "Co o nás říkají klienti",
   "ratingLabel": "Hodnocení {{rating}} z 5",
   "pauseTestimonials": "Pozastavit",
-  "playTestimonials": "Spustit"
+  "playTestimonials": "Spustit",
+  "carousel": "karusel",
+  "slide": "snímek",
+  "slideLabel": "Reference {{current}} z {{total}}",
+  "prevTestimonial": "Předchozí reference",
+  "nextTestimonial": "Další reference"
 }
