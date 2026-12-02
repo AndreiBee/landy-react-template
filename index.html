@@ -5,34 +5,60 @@
 
     <title>Arvion | Custom Software Development &amp; Support</title>
 
-    <!-- JSON-LD strukturovaná data -->
+    <!-- Structured data about the business (schema.org). Page-specific data,
+         e.g. blog articles, is rendered inside the page itself. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Arvion",
-      "alternateName": "rvon",
-      "url": "https://arvion.cz"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://arvion.cz/#organization",
+          "name": "Arvion",
+          "url": "https://arvion.cz/",
+          "logo": "https://arvion.cz/img/arvion-logo.png",
+          "image": "https://arvion.cz/img/og-image.jpg",
+          "email": "arvioncz@gmail.com",
+          "description": "Custom software development, IT system management, support and maintenance.",
+          "address": { "@type": "PostalAddress", "addressLocality": "Prague", "addressCountry": "CZ" },
+          "areaServed": [{ "@type": "Country", "name": "Czech Republic" }, { "@type": "Country", "name": "United States" }],
+          "knowsLanguage": ["cs", "en"],
+          "identifier": { "@type": "PropertyValue", "propertyID": "IČO", "value": "19641648" },
+          "sameAs": ["https://www.linkedin.com/company/arvioncz", "https://www.facebook.com/arvioncz/"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://arvion.cz/#website",
+          "name": "Arvion",
+          "url": "https://arvion.cz/",
+          "inLanguage": ["cs", "en"],
+          "publisher": { "@id": "https://arvion.cz/#organization" }
+        }
+      ]
     }
     </script>
 
     <link rel="icon" href="/favicon.ico" />
     <link rel="manifest" href="/manifest.json">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#18216d" />
     <meta name="google-site-verification" content="google-site-verification=SUv6_5Ev790WibLTfoayoLeUxoBwDPDIgpe8FQpZJWc" />
 
     <!-- Defaults for the dev server. In production build,
          scripts/generate-pages.js writes the right title, description, canonical
-         and hreflang links into a separate HTML file for every page and language.
+         and hreflang links, plus the prerendered page content, into a separate
+         HTML file for every page and language.
          data-rh lets react-helmet-async take these tags over on navigation. -->
     <meta name="description" content="Arvion builds, maintains and supports custom business software. A reliable software partner for companies in the US and Europe." data-rh="true" />
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Arvion | Custom Software Development & Support" data-rh="true" />
     <meta property="og:description" content="Arvion builds, maintains and supports custom business software. A reliable software partner for companies in the US and Europe." data-rh="true" />
-    <meta property="og:image" content="https://arvion.cz/img/svg/logo.png" />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://arvion.cz/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Arvion – custom software development" />
+    <meta property="og:type" content="website" data-rh="true" />
     <meta property="og:locale" content="en_US" data-rh="true" />
     <meta property="og:locale:alternate" content="cs_CZ" />
     <meta property="og:site_name" content="Arvion" />
@@ -41,11 +67,10 @@
     <!-- Twitter Meta Tags -->
     <meta property="twitter:title" content="Arvion | Custom Software Development & Support" data-rh="true" />
     <meta property="twitter:description" content="Arvion builds, maintains and supports custom business software. A reliable software partner for companies in the US and Europe." data-rh="true" />
-    <meta property="twitter:image" content="https://arvion.cz/img/svg/logo.png" />
+    <meta property="twitter:image" content="https://arvion.cz/img/og-image.jpg" />
     <meta property="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <noscript>Pro zobrazení webu povolte JavaScript. / Please enable JavaScript to view this website.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/index.tsx"></script>
 

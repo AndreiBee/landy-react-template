@@ -1,156 +1,70 @@
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import styled from "styled-components";
 import { theme } from "../../styles/theme";
 import PageMeta from "../../components/PageMeta";
-import BlogContent from "../../content/BlogPageContent.json";
 import { getLanguage } from "../../translation";
-import { Container, Section, Card } from "../../components/ui/layout";
-import Icon from "../../components/ui/Icon";
+import { Container, Section, Grid } from "../../components/ui/layout";
 import Reveal from "../../components/ui/Reveal";
 import PageHero from "../../components/sections/PageHero";
 import CtaBand from "../../components/sections/CtaBand";
+import ArticleCard from "../../components/blog/ArticleCard";
+import { CATEGORIES, Category, getArticles } from "../../components/blog/articles";
 
-const { color, bp, radius } = theme;
+const { color } = theme;
 
-const List = styled.div`
-  display: grid;
-  gap: 28px;
-`;
-
-const Article = styled(Card)`
-  overflow: hidden;
-  scroll-margin-top: 100px;
-`;
-
-const Top = styled.div`
-  display: grid;
-  grid-template-columns: 340px 1fr;
-
-  ${bp.md} {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const Cover = styled.div`
-  background: linear-gradient(135deg, ${color.tint}, #fff);
-  display: grid;
-  place-items: center;
-  padding: 24px;
-
-  img {
-    width: 100%;
-    max-height: 220px;
-    object-fit: contain;
-  }
-`;
-
-const Body = styled.div`
-  display: grid;
-  gap: 14px;
-  align-content: center;
-  padding: clamp(24px, 4vw, 40px);
-
-  h2 {
-    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  }
-`;
-
-const Tags = styled.ul`
-  list-style: none;
+const Filters = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-
-  li {
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 650;
-    color: ${color.brand};
-    background: ${color.tint};
-  }
+  gap: 10px;
+  margin-bottom: 36px;
 `;
 
-const Toggle = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  margin-top: 4px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-weight: 700;
-  color: ${color.brand};
+const Chip = styled.button`
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid ${color.line};
+  background: #fff;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: ${color.text};
   cursor: pointer;
-
-  svg {
-    transition: transform 0.2s ease;
-  }
-
-  &[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
   &:hover {
-    color: ${color.accentText};
+    border-color: ${color.brand};
+    color: ${color.brand};
+  }
+
+  &[aria-pressed="true"] {
+    background: ${color.brand};
+    border-color: ${color.brand};
+    color: #fff;
   }
 `;
 
-const Full = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  padding: 0 clamp(24px, 4vw, 40px) clamp(24px, 4vw, 40px);
-
-  ${bp.md} {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const Part = styled.section`
-  padding: 22px 24px;
-  border-radius: ${radius.md};
-  background: ${color.bg};
-
-  h3 {
-    font-size: 1.05rem;
-    margin-bottom: 10px;
-  }
-
-  ul {
-    list-style: none;
-    display: grid;
-    gap: 8px;
-  }
-
-  li {
-    display: flex;
-    gap: 10px;
-    font-size: 0.97rem;
-  }
-
-  svg {
-    flex: none;
-    margin-top: 5px;
-    color: ${color.accentDeep};
-  }
+const Count = styled.p`
+  margin: -20px 0 24px;
+  font-size: 0.9rem;
+  color: ${color.muted};
 `;
 
 const Blog = () => {
   const { t, i18n } = useTranslation();
   const lang = getLanguage(i18n.language);
-  const articles = BlogContent[lang];
-  const { hash } = useLocation();
-  const [open, setOpen] = useState<Record<number, boolean>>({});
+  const [params, setParams] = useSearchParams();
+  const topicParam = params.get("topic");
+  const topic = CATEGORIES.includes(topicParam as Category) ? (topicParam as Category) : null;
 
-  // Opening /blog#article-2 (e.g. from the home page) expands that article.
-  useEffect(() => {
-    const match = hash.match(/^#article-(\d+)$/);
-    if (match) setOpen((prev) => ({ ...prev, [Number(match[1])]: true }));
-  }, [hash]);
+  const all = getArticles(lang);
+  const articles = topic ? all.filter((a) => a.category === topic) : all;
+
+  const choose = (next: Category | null) => {
+    const updated = new URLSearchParams(params);
+    if (next) updated.set("topic", next);
+    else updated.delete("topic");
+    setParams(updated, { replace: true, preventScrollReset: true });
+  };
 
   return (
     <>
@@ -159,58 +73,24 @@ const Blog = () => {
 
       <Section $tone="tint">
         <Container>
-          <List>
-            {articles.map((article) => {
-              const isOpen = Boolean(open[article.id]);
-              const panelId = `article-${article.id}-content`;
-              return (
-                <Reveal key={article.id}>
-                  <Article as="article" id={`article-${article.id}`}>
-                    <Top>
-                      <Cover>
-                        <img src={article.image} alt="" loading="lazy" />
-                      </Cover>
-                      <Body>
-                        <Tags aria-label={t("tags")}>
-                          {article.tags.slice(0, 3).map((tag) => (
-                            <li key={tag}>#{tag}</li>
-                          ))}
-                        </Tags>
-                        <h2>{article.title}</h2>
-                        <p>{article.description}</p>
-                        <Toggle
-                          type="button"
-                          aria-expanded={isOpen}
-                          aria-controls={panelId}
-                          onClick={() => setOpen((prev) => ({ ...prev, [article.id]: !isOpen }))}
-                        >
-                          {isOpen ? t("Hide") : t("readArticle")}
-                          <Icon name="chevronDown" size={18} strokeWidth={2.2} />
-                        </Toggle>
-                      </Body>
-                    </Top>
-                    {isOpen && (
-                      <Full id={panelId}>
-                        {Object.entries(article.fullContent).map(([heading, items]) => (
-                          <Part key={heading}>
-                            <h3>{heading}</h3>
-                            <ul>
-                              {(items as string[]).map((item) => (
-                                <li key={item}>
-                                  <Icon name="check" size={15} strokeWidth={2.4} />
-                                  {item}
-                                </li>
-                              ))}
-                            </ul>
-                          </Part>
-                        ))}
-                      </Full>
-                    )}
-                  </Article>
-                </Reveal>
-              );
-            })}
-          </List>
+          <Filters role="group" aria-label={t("filterTopics")}>
+            <Chip type="button" aria-pressed={topic === null} onClick={() => choose(null)}>
+              {t("allTopics")}
+            </Chip>
+            {CATEGORIES.map((c) => (
+              <Chip key={c} type="button" aria-pressed={topic === c} onClick={() => choose(c)}>
+                {t(`cat_${c}`)}
+              </Chip>
+            ))}
+          </Filters>
+          <Count aria-live="polite">{t("articleCount", { count: articles.length })}</Count>
+          <Grid $cols={3} $gap="24px">
+            {articles.map((article, i) => (
+              <Reveal key={article.id} delay={(i % 3) * 80}>
+                <ArticleCard article={article} headingLevel={2} />
+              </Reveal>
+            ))}
+          </Grid>
         </Container>
       </Section>
       <CtaBand spaced />

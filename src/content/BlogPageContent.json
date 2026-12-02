@@ -2,127 +2,883 @@
   "en": [
     {
       "id": 1,
-      "title": "What to do when your software stops working?",
-      "description": "Learn how to troubleshoot and fix issues with malfunctioning software. Get the right guidance to restore your software’s functionality.",
-      "fullContent": {
-        "Check Basic Issues": [
-          "Restart the software and your device to refresh the system.",
-          "Ensure your internet connection is stable if the software requires online access.",
-          "Verify that you are using the latest software version and a compatible operating system."
-        ],
-        "Search for Error Messages": [
-          "Error messages often provide key information about what is happening.",
-          "Use Google to search for solutions based on the error code you encounter."
-        ],
-        "Explore Documentation and Community": [
-          "Check the official software documentation for troubleshooting steps.",
-          "Join forums and communities where similar issues may have already been resolved."
-        ],
-        "Contact Support": [
-          "If the problem persists, contact technical support. Be ready to provide information such as software version, operating system, and a detailed description of the issue."
-        ],
-        "Consider Professional Help": [
-          "If the software is critical to your business operations, don’t hesitate to seek professional help to resolve the issue quickly."
-        ]
-      },
-      "tags": ["SoftwareProblems", "TechnicalSupport", "MalfunctioningSoftware", "Diagnostics", "ErrorSolutions"],
-      "image": "/img/svg/maintenance.png"
+      "slug": "software-stopped-working",
+      "published": "2024-12-01",
+      "updated": "2026-12-02",
+      "category": "operations",
+      "icon": "lifebuoy",
+      "title": "Your software just stopped working. What now?",
+      "description": "A calm, step-by-step guide to the first 30 minutes after business software breaks: what to check yourself, what to write down and when to call for help.",
+      "tags": ["Support", "Troubleshooting"],
+      "intro": "It always happens at the worst moment: an invoice run, a client demo, the last day of the month. The good news is that most software problems follow a pattern, and a few calm minutes of checking can either fix the issue or cut the repair time dramatically.",
+      "sections": [
+        {
+          "heading": "First, find out how big the problem is",
+          "text": [
+            "Before you start clicking, answer three questions. Does the problem affect everyone or just you? Did it start suddenly, or right after something changed? Is any data at risk, for example a half-finished import or payment? The answers tell you whether you're dealing with a local hiccup or something that needs urgent attention."
+          ]
+        },
+        {
+          "heading": "Try the classic fixes (they work more often than you'd think)",
+          "list": [
+            "Close the application completely and start it again; restart the computer if it's a desktop app.",
+            "Check your internet connection and whether other online services work.",
+            "Log out and back in. Expired sessions cause a surprising number of errors.",
+            "In a web application, try a private browser window to rule out an old cache or a browser extension."
+          ]
+        },
+        {
+          "heading": "Write down what you see",
+          "text": [
+            "Error messages aren't noise, they're clues. Take a screenshot, note the exact time and what you were doing just before. “It doesn't work” takes an hour to investigate; “After clicking Export at 14:05 I got error 502” can take five minutes."
+          ]
+        },
+        {
+          "heading": "Ask: what changed?",
+          "text": [
+            "Software rarely breaks on its own. Think about recent updates of the application or the operating system, new user accounts or permissions, changes in a connected system, or an expired certificate or licence. Most outages come down to one of these, and knowing which one points straight to the fix."
+          ]
+        },
+        {
+          "heading": "Know when to stop and call for help",
+          "text": [
+            "If the problem affects your whole team, involves data that might be lost or corrupted, or keeps coming back, stop experimenting. Every extra attempt can make the situation harder to untangle. Contact your support provider with your notes and screenshots: you've already done the most valuable part of the diagnosis."
+          ]
+        }
+      ],
+      "tip": "Keep a one-page “when things break” sheet: who to call, where the logins are stored and where the backups live. In a crisis nobody remembers, but everyone can read."
     },
     {
       "id": 2,
-      "title": "How to Choose the Right Partner for Custom Software Development?",
-      "description": "Choosing the right partner for custom software development is crucial for the success of your project. Learn how to evaluate potential partners based on their capabilities, experience, and approach.",
-      "fullContent": {
-        "Define Your Needs": [
-          "Clearly define what you expect from the software.",
-          "Consider your project goals, budget, and timeline."
-        ],
-        "Check Partner Experience": [
-          "Look for a company or team with proven experience in your industry.",
-          "Request examples of previous projects or references from clients."
-        ],
-        "Evaluate Communication Skills": [
-          "Good communication is key to a smooth project process.",
-          "Find out how often they will update you on the project’s progress."
-        ],
-        "Verify Technical Expertise": [
-          "Check what technologies they use and ensure they align with your needs.",
-          "Ask about their experience integrating software into existing infrastructure."
-        ],
-        "Consider Price and Flexibility": [
-          "Don’t be lured by the lowest price – quality is more important.",
-          "Check if the partner is open to making adjustments during the development process."
-        ],
-        "Watch for Long-Term Collaboration": [
-          "Find out if the partner offers ongoing support after the project is completed.",
-          "Explore future expansion opportunities for the software."
-        ]
-      },
-      "tags": ["CustomSoftware", "SoftwareDevelopment", "RightPartner", "ITCollaboration", "BusinessSolutions"],
-      "image": "/img/svg/business-referral.png"
+      "slug": "choosing-a-custom-software-partner",
+      "published": "2024-12-01",
+      "updated": "2026-12-02",
+      "category": "planning",
+      "icon": "users",
+      "title": "How to choose the right partner for custom software development",
+      "description": "Price lists all look alike. What actually separates a good software partner from an expensive mistake, and the questions worth asking before you sign.",
+      "tags": ["Custom development", "Choosing a vendor"],
+      "intro": "Choosing a development partner is less like buying a product and more like hiring a team you'll work with for years. The code is only part of the result. Communication, honesty and what happens after launch matter just as much.",
+      "sections": [
+        {
+          "heading": "Start with your own goals",
+          "text": [
+            "Before you compare vendors, write down what success looks like: which problem the software should solve, who will use it, your rough budget and your deadline. A clear goal makes it obvious which partner understands you and which one is just selling."
+          ]
+        },
+        {
+          "heading": "Watch how they ask, not just what they offer",
+          "text": [
+            "In the first meeting, a good partner asks a lot of questions about your processes, your users and your constraints. If someone quotes a price after ten minutes without understanding your business, the estimate is a guess."
+          ]
+        },
+        {
+          "heading": "Questions worth asking",
+          "list": [
+            "Who exactly will work on my project, and can I talk to them directly?",
+            "How often will I see progress, and in what form?",
+            "What happens if the requirements change halfway through?",
+            "Who owns the source code and the data?",
+            "What does support look like after launch, and what does it cost?"
+          ]
+        },
+        {
+          "heading": "Check references and real work",
+          "text": [
+            "Ask for examples of similar projects and, if possible, a reference you can call. A five-minute conversation with a past client tells you more than any presentation."
+          ]
+        },
+        {
+          "heading": "Price matters, but compare like with like",
+          "text": [
+            "The cheapest offer often leaves out testing, documentation or support, and those costs come back later. Compare what's included, how changes are handled and the total cost over the first two or three years, not just the first invoice."
+          ]
+        }
+      ],
+      "tip": "Start with a small, paid first step such as an analysis or a prototype. It's the cheapest way to find out whether you work well together before you commit to the whole project."
+    },
+    {
+      "id": 3,
+      "slug": "custom-vs-off-the-shelf-software",
+      "published": "2026-12-02",
+      "category": "planning",
+      "icon": "layers",
+      "title": "Custom software or off-the-shelf? How to decide",
+      "description": "Ready-made tools are quick and cheap to start with; custom software fits like a glove. A practical way to decide which one your business actually needs.",
+      "tags": ["Custom development", "Strategy"],
+      "intro": "Every growing company runs into this question sooner or later. A ready-made tool almost does what you need, but that “almost” costs your team hours every week. Is it time to build something of your own?",
+      "sections": [
+        {
+          "heading": "When off-the-shelf is the right answer",
+          "text": [
+            "If your process is standard (accounting, email, a basic CRM), an existing product is usually the smart choice. It's available today, someone else maintains it, and thousands of users have already found its bugs for you."
+          ]
+        },
+        {
+          "heading": "When custom software pays off",
+          "list": [
+            "Your process is what sets you apart, and a generic tool forces you to change it.",
+            "Your team works around the software with spreadsheets, copy-paste and manual checks.",
+            "You need several systems to talk to each other and no product connects them well.",
+            "Licence fees grow with every new user and are starting to hurt."
+          ]
+        },
+        {
+          "heading": "Count the hidden costs on both sides",
+          "text": [
+            "Off-the-shelf tools look cheap. But add up five years of subscriptions, the cost of workarounds and the time spent bending your process to fit the tool. Custom software costs more upfront and needs maintenance, but it does exactly what you need and you own it."
+          ]
+        },
+        {
+          "heading": "The middle way: extend, don't replace",
+          "text": [
+            "Often the best answer is neither extreme. Keep the standard tools that work and build small custom pieces around them: an integration, an automated report, an internal app for the one process that's unique to you."
+          ]
+        }
+      ],
+      "tip": "Measure before you decide. For two weeks, note every workaround your team does and multiply the hours by what they cost. That number is your real budget for a better solution."
+    },
+    {
+      "id": 4,
+      "slug": "how-much-does-custom-software-cost",
+      "published": "2026-12-02",
+      "category": "planning",
+      "icon": "card",
+      "title": "How much does custom software cost? What really drives the price",
+      "description": "Why software estimates vary so much, which factors make a project expensive, and five practical ways to keep your budget under control.",
+      "tags": ["Budget", "Planning"],
+      "intro": "“It depends” is the honest answer, but not a helpful one. So let's look at what it actually depends on, and what you can do to keep the price predictable.",
+      "sections": [
+        {
+          "heading": "The main cost drivers",
+          "list": [
+            "Scope: the number of screens, user roles, rules and exceptions.",
+            "Integrations with other systems, often the least predictable part.",
+            "Moving data over from old systems.",
+            "Quality requirements: security, performance, availability.",
+            "Design: a functional internal tool costs less than a polished app for customers."
+          ]
+        },
+        {
+          "heading": "Why two quotes can differ several times over",
+          "text": [
+            "Different vendors make different assumptions. One includes testing, documentation and deployment; another leaves them for later. One plans for the edge cases; another discovers them on your budget. Always ask what's included and what isn't."
+          ]
+        },
+        {
+          "heading": "Fixed price or paying for time?",
+          "text": [
+            "A fixed price works when the scope is small and clearly defined. For anything bigger or still evolving, paying for the actual time with regular check-ins is usually fairer to both sides: you pay only for what gets built, and you can change priorities along the way."
+          ]
+        },
+        {
+          "heading": "Five ways to keep costs under control",
+          "list": [
+            "Start with the smallest version that brings real value.",
+            "Prioritise ruthlessly: must-have, nice-to-have, later.",
+            "Have one person on your side who can make decisions quickly.",
+            "Review progress often, so wrong turns are caught early.",
+            "Plan for maintenance from day one. It's cheaper than emergency fixes."
+          ]
+        }
+      ],
+      "tip": "Ask for the estimate split into small parts, each with its own price. You'll see where the money goes, and which parts you can postpone."
+    },
+    {
+      "id": 5,
+      "slug": "legacy-software-modernize-or-rewrite",
+      "published": "2026-12-02",
+      "category": "operations",
+      "icon": "building",
+      "title": "Old system, new problems: maintain, modernise or rewrite?",
+      "description": "Your company still runs on software written years ago. How to tell whether it needs care, a gradual upgrade or a full replacement.",
+      "tags": ["Legacy systems", "Modernisation"],
+      "intro": "Many companies depend on a system nobody fully understands any more. It works, mostly, but every change is risky, the original author left long ago and people who know the technology get harder to find every year.",
+      "sections": [
+        {
+          "heading": "Warning signs",
+          "list": [
+            "Small changes take weeks and often break something else.",
+            "It only runs on an old operating system or an outdated server.",
+            "Its technology no longer receives security updates.",
+            "Only one person knows how it works.",
+            "New tools can't be connected to it."
+          ]
+        },
+        {
+          "heading": "Option 1: keep it, but take care of it",
+          "text": [
+            "If the system does its job and its technology is still supported, the cheapest path is often good maintenance: documentation, backups, updates and tests around the critical parts. That can buy years of reliable service."
+          ]
+        },
+        {
+          "heading": "Option 2: modernise step by step",
+          "text": [
+            "Replace the system piece by piece, for example a new interface first and then one module at a time, while the old core keeps running. It's slower than a rewrite but much safer: the business never stops and every step delivers value."
+          ]
+        },
+        {
+          "heading": "Option 3: rewrite from scratch",
+          "text": [
+            "A full rewrite makes sense when the technology is truly dead or the system no longer fits the business at all. Be careful, though: an old system contains years of rules and exceptions that nobody ever wrote down. Plan time to discover them before you switch."
+          ]
+        }
+      ],
+      "tip": "Whatever you choose, start by documenting what the current system actually does. It's the cheapest insurance you can buy, and the first thing any developer will ask for."
+    },
+    {
+      "id": 6,
+      "slug": "how-to-write-a-software-project-brief",
+      "published": "2026-12-02",
+      "category": "planning",
+      "icon": "compass",
+      "title": "How to prepare a software project brief (even if you're not technical)",
+      "description": "You don't need a technical specification. A one or two page brief with the right information saves weeks of back and forth. Here's what to put in it.",
+      "tags": ["Planning", "Project brief"],
+      "intro": "Many people put off contacting a developer because they don't know how to describe what they need. The truth is, you don't need technical language. You need to describe your business problem clearly; the rest is our job.",
+      "sections": [
+        {
+          "heading": "Describe the problem, not the solution",
+          "text": [
+            "“We need an app with a dashboard” says very little. “Our sales team spends two hours a day copying orders from email into the warehouse system” says everything. Start with the problem and what it costs you."
+          ]
+        },
+        {
+          "heading": "What a good brief contains",
+          "list": [
+            "Who will use the software, and how many people.",
+            "The main tasks they need to do, step by step.",
+            "Which existing systems it has to work with.",
+            "What success looks like in numbers: hours saved, fewer errors, faster responses.",
+            "Your rough budget and any hard deadline."
+          ]
+        },
+        {
+          "heading": "Show, don't just tell",
+          "text": [
+            "Screenshots of the tools you use today, a photo of a whiteboard sketch, the Excel file your team relies on: these are often more useful than pages of text. Developers love real examples."
+          ]
+        },
+        {
+          "heading": "Separate must-haves from wishes",
+          "text": [
+            "Mark each feature as must-have, nice-to-have or later. It makes estimates more accurate and gives you room to fit the scope to your budget without losing what matters."
+          ]
+        }
+      ],
+      "tip": "Don't wait for the perfect brief. A rough version and a 30-minute conversation will get you further than weeks of polishing a document on your own."
+    },
+    {
+      "id": 7,
+      "slug": "why-start-with-an-mvp",
+      "published": "2026-12-02",
+      "category": "growth",
+      "icon": "rocket",
+      "title": "Start small: why your first version should be an MVP",
+      "description": "A minimum viable product isn't a cheap, half-finished app. It's the fastest way to learn what your users really need, before you spend the whole budget.",
+      "tags": ["MVP", "Product"],
+      "intro": "Big software projects most often fail not because of bad code, but because they build the wrong thing. An MVP, a minimum viable product, is a simple remedy: build the smallest thing that brings real value, put it in front of real users and learn.",
+      "sections": [
+        {
+          "heading": "What an MVP is (and isn't)",
+          "text": [
+            "An MVP is a working product with a deliberately narrow focus. It solves one core problem well. It isn't a prototype that falls apart, and it isn't the full product with corners cut everywhere."
+          ]
+        },
+        {
+          "heading": "Why it saves money",
+          "text": [
+            "Every feature you don't build is one you don't have to test, maintain and explain. And the features you do build next are based on real feedback, not on guesses made months earlier."
+          ]
+        },
+        {
+          "heading": "How to decide what goes in",
+          "list": [
+            "Write down the one problem that matters most.",
+            "List every feature you can imagine, then cross out everything that isn't needed to solve that one problem.",
+            "Keep manual workarounds where they're cheap; automation can come later.",
+            "Decide in advance how you'll measure success."
+          ]
+        },
+        {
+          "heading": "What happens after launch",
+          "text": [
+            "Watch how people actually use it, and talk to them. You'll be surprised which features nobody misses and which small thing everyone asks for. That's your roadmap for version two."
+          ]
+        }
+      ],
+      "tip": "If your first version doesn't make you a little nervous about how simple it is, it's probably too big."
+    },
+    {
+      "id": 8,
+      "slug": "why-software-maintenance-matters",
+      "published": "2026-12-02",
+      "category": "operations",
+      "icon": "gauge",
+      "title": "Why software maintenance isn't optional",
+      "description": "Software doesn't wear out like a machine, but the world around it changes every day. What maintenance really involves and what happens when it's skipped.",
+      "tags": ["Maintenance", "Security"],
+      "intro": "Once a project goes live, it's tempting to treat it as finished. But browsers update, operating systems change, security holes are discovered and your business keeps evolving. Software that isn't looked after slowly stops fitting the world it runs in.",
+      "sections": [
+        {
+          "heading": "What maintenance actually includes",
+          "list": [
+            "Security updates of the software and the libraries it uses.",
+            "Compatibility with new browsers, devices and operating systems.",
+            "Monitoring, backups, and checking that the backups can be restored.",
+            "Fixing bugs that only show up with real use.",
+            "Small improvements as your processes change."
+          ]
+        },
+        {
+          "heading": "The cost of skipping it",
+          "text": [
+            "Neglected software rarely fails all at once. It degrades: a little slower, a few more errors, an integration that breaks after a partner's update. Then one day an update is no longer possible without rewriting half the system, and what would have been a small regular cost turns into a big emergency project."
+          ]
+        },
+        {
+          "heading": "Security is the biggest reason",
+          "text": [
+            "Most attacks on small companies don't target them specifically. They exploit known vulnerabilities in outdated software, automatically and at scale. Keeping software up to date closes the doors attackers try first."
+          ]
+        },
+        {
+          "heading": "How much maintenance do you need?",
+          "text": [
+            "It depends on how critical the software is. A small internal tool may need a check-up every few months; a system your customers rely on needs regular updates and monitoring. The key is to agree on it upfront, not after the first outage."
+          ]
+        }
+      ],
+      "tip": "Ask yourself: if this system stopped working tomorrow morning, what would it cost us per day? That number tells you how seriously to take its maintenance."
+    },
+    {
+      "id": 9,
+      "slug": "signs-your-business-needs-automation",
+      "published": "2026-12-02",
+      "category": "growth",
+      "icon": "sparkle",
+      "title": "7 signs your business is ready for automation",
+      "description": "Copy-paste, spreadsheets and manual checks quietly eat hours every week. Seven signs that automating part of your work would pay for itself.",
+      "tags": ["Automation", "Efficiency"],
+      "intro": "Automation isn't about robots or replacing people. In most companies it's about the boring stuff: data typed in twice, reports assembled by hand, the same email sent manually every Friday. Here's how to tell it's time.",
+      "sections": [
+        {
+          "heading": "The seven signs",
+          "list": [
+            "Your team copies the same data between two or more systems.",
+            "Someone spends hours every week putting together the same report.",
+            "Errors come from typos and forgotten steps, not from hard decisions.",
+            "Work stops when one particular person is on holiday.",
+            "Customers wait for answers that are already somewhere in your systems.",
+            "You hesitate to grow because more customers would mean more manual work.",
+            "Your most important process lives in a spreadsheet with a dozen tabs."
+          ]
+        },
+        {
+          "heading": "Where to start",
+          "text": [
+            "Pick a task that's frequent, follows clear rules and annoys people. Measure how long it takes today. That's your baseline, and usually a surprisingly strong business case."
+          ]
+        },
+        {
+          "heading": "Small automations, big effect",
+          "text": [
+            "You rarely need a big system. Connecting two tools, generating a document automatically or sending a notification when something changes can save several hours a week. Small wins also build trust for bigger projects."
+          ]
+        },
+        {
+          "heading": "What not to automate (yet)",
+          "text": [
+            "Processes that change every month or depend on human judgement are poor candidates. Stabilise them first, then automate. Automating a messy process just gives you a faster mess."
+          ]
+        }
+      ],
+      "tip": "Ask your team one question: “Which part of your week feels like a machine could do it?” The answers are usually your best automation to-do list."
+    },
+    {
+      "id": 10,
+      "slug": "software-security-basics-for-small-businesses",
+      "published": "2026-12-02",
+      "category": "operations",
+      "icon": "shield",
+      "title": "Software security basics every small business should have",
+      "description": "You don't need a security department to be reasonably safe. Practical measures that stop the most common attacks on small companies.",
+      "tags": ["Security", "Small business"],
+      "intro": "Small companies often assume they're too small to be a target. Attackers don't think that way: they use automated tools that look for any weak spot. The good news is that a handful of basic measures stop most of the common attacks.",
+      "sections": [
+        {
+          "heading": "The essentials",
+          "list": [
+            "Turn on two-factor authentication for email, cloud services and admin accounts.",
+            "Use a password manager instead of reusing passwords.",
+            "Keep operating systems, applications and plugins up to date.",
+            "Back up important data automatically, and test restoring it.",
+            "Give people only the access they really need, and remove it when they leave.",
+            "Use HTTPS on every website and web application.",
+            "Be suspicious of urgent emails asking for payments or logins."
+          ]
+        },
+        {
+          "heading": "Backups: the safety net everyone forgets to test",
+          "text": [
+            "A backup you've never restored is a hope, not a backup. Once or twice a year, try restoring something real. It's the only way to know you can recover after ransomware or an accidental deletion."
+          ]
+        },
+        {
+          "heading": "Your own software counts too",
+          "text": [
+            "If you have a custom application or website, its libraries need updates just like your laptop does. Ask your developer how security updates are handled and how quickly critical vulnerabilities get fixed."
+          ]
+        },
+        {
+          "heading": "People are part of security",
+          "text": [
+            "Most incidents start with a convincing email. A short conversation with your team about phishing, what it looks like and that it's fine to ask before clicking, is one of the cheapest security investments you can make."
+          ]
+        }
+      ],
+      "tip": "Turn on two-factor authentication for your email today. It takes ten minutes and protects the account that can reset all the others."
     }
   ],
   "cs": [
     {
       "id": 1,
-      "title": "Co dělat, když váš software přestane fungovat?",
-      "description": "Zjistěte, jak postupovat při řešení problémů s nefunkčním softwarem. Získejte správné rady pro obnovení funkčnosti vašeho softwaru.",
-      "fullContent": {
-        "Zkontrolujte základní problémy": [
-          "Restartujte software a zařízení pro obnovení systému.",
-          "Zkontrolujte stabilitu připojení k internetu, pokud software vyžaduje online přístup.",
-          "Ověřte, že používáte nejnovější verzi softwaru a kompatibilní operační systém."
-        ],
-        "Vyhledejte chybové zprávy": [
-          "Chybové zprávy často obsahují klíčové informace o problému.",
-          "Použijte Google pro vyhledání řešení na základě chybového kódu."
-        ],
-        "Prozkoumejte dokumentaci a komunitu": [
-          "Podívejte se do oficiální dokumentace softwaru pro kroky k odstranění problému.",
-          "Připojte se k diskusním fórům a komunitám, kde mohou být podobné problémy již vyřešeny."
-        ],
-        "Kontaktujte podporu": [
-          "Pokud problém přetrvává, kontaktujte technickou podporu. Připravte si informace jako verzi softwaru, operační systém a podrobný popis problému."
-        ],
-        "Zvažte profesionální pomoc": [
-          "Pokud je software kritický pro vaše podnikání, neváhejte se obrátit na odborníky, kteří problém rychle vyřeší."
-        ]
-      },
-      "tags": ["SoftwareProblémy", "TechnickáPodpora", "NefunkčníSoftware", "Diagnostika", "ŘešeníChyb"],
-      "image": "/img/svg/maintenance.png"
+      "slug": "software-prestal-fungovat",
+      "published": "2024-12-01",
+      "updated": "2026-12-02",
+      "category": "operations",
+      "icon": "lifebuoy",
+      "title": "Software přestal fungovat. Co teď?",
+      "description": "Klidný návod na prvních 30 minut poté, co se firemní software porouchá: co zkontrolovat sami, co si zapsat a kdy zavolat pomoc.",
+      "tags": ["Podpora", "Řešení problémů"],
+      "intro": "Vždycky se to stane v nejhorší chvíli: při fakturaci, při ukázce klientovi, poslední den v měsíci. Dobrá zpráva je, že většina problémů se softwarem má svůj vzorec a pár minut klidné kontroly dokáže chybu buď rovnou vyřešit, nebo výrazně zkrátit opravu.",
+      "sections": [
+        {
+          "heading": "Nejdřív zjistěte, jak velký problém to je",
+          "text": [
+            "Než začnete klikat, odpovězte si na tři otázky. Týká se problém všech, nebo jen vás? Objevil se náhle, nebo hned po nějaké změně? Hrozí ztráta dat, třeba u rozpracovaného importu nebo platby? Odpovědi napoví, jestli jde o drobnou lokální závadu, nebo o něco, co vyžaduje okamžitou pozornost."
+          ]
+        },
+        {
+          "heading": "Zkuste klasická řešení (fungují častěji, než byste čekali)",
+          "list": [
+            "Aplikaci úplně zavřete a spusťte znovu; u desktopové aplikace restartujte počítač.",
+            "Zkontrolujte připojení k internetu a jestli fungují jiné online služby.",
+            "Odhlaste se a znovu přihlaste. Vypršelé přihlášení způsobuje překvapivě mnoho chyb.",
+            "U webové aplikace zkuste anonymní okno prohlížeče, vyloučíte tím starou mezipaměť nebo rozšíření prohlížeče."
+          ]
+        },
+        {
+          "heading": "Zapište si, co vidíte",
+          "text": [
+            "Chybové hlášky nejsou šum, ale vodítka. Udělejte snímek obrazovky, poznamenejte si přesný čas a co jste dělali těsně předtím. „Nefunguje to“ znamená hodinu pátrání; „Po kliknutí na Export ve 14:05 se objevila chyba 502“ může znamenat pět minut."
+          ]
+        },
+        {
+          "heading": "Zeptejte se: co se změnilo?",
+          "text": [
+            "Software se málokdy pokazí sám od sebe. Vzpomeňte si na nedávné aktualizace aplikace nebo operačního systému, nové uživatele či oprávnění, změny v propojeném systému nebo vypršelý certifikát či licenci. Většina výpadků má příčinu právě v jedné z těchto věcí – a když víte ve které, víte i kde hledat opravu."
+          ]
+        },
+        {
+          "heading": "Poznejte, kdy přestat a zavolat pomoc",
+          "text": [
+            "Pokud se problém týká celého týmu, hrozí ztráta nebo poškození dat, nebo se chyba stále vrací, přestaňte experimentovat. Každý další pokus může situaci zamotat. Obraťte se na svou podporu s poznámkami a snímky obrazovky – nejcennější část diagnostiky už máte hotovou."
+          ]
+        }
+      ],
+      "tip": "Mějte jednu stránku „když se něco rozbije“: komu volat, kde jsou uložené přístupy a kde najdete zálohy. V krizi si nikdo nic nepamatuje, ale přečíst si to zvládne každý."
     },
     {
       "id": 2,
-      "title": "Jak si vybrat správného partnera pro vývoj software na míru?",
-      "description": "Výběr správného partnera pro vývoj software na míru je klíčový pro úspěch vašeho projektu. Naučte se, jak hodnotit schopnosti, zkušenosti a přístup potenciálních partnerů.",
-      "fullContent": {
-        "Definujte své potřeby": [
-          "Jasně si ujasněte, co od softwaru očekáváte.",
-          "Zvažte cíle, rozpočet a časový rámec."
-        ],
-        "Zkontrolujte zkušenosti partnera": [
-          "Vyhledejte firmu nebo tým s prokazatelnými zkušenostmi ve vašem oboru.",
-          "Požádejte o ukázky předchozích projektů nebo reference od klientů."
-        ],
-        "Hodnoťte komunikační dovednosti": [
-          "Dobrá komunikace je klíčová pro hladký průběh projektu.",
-          "Zjistěte, jak často vás budou informovat o postupu."
-        ],
-        "Ověřte technické schopnosti": [
-          "Zjistěte, jaké technologie používají a zda odpovídají vašim potřebám.",
-          "Zeptejte se na jejich zkušenosti s integrací softwaru do stávající infrastruktury."
-        ],
-        "Zvažte cenu a flexibilitu": [
-          "Nenechte se zlákat nejnižší cenou – kvalita je důležitější.",
-          "Ověřte, zda je partner ochoten upravit projekt během vývoje."
-        ],
-        "Pozor na dlouhodobou spolupráci": [
-          "Zjistěte, zda partner poskytuje podporu i po dokončení projektu.",
-          "Prozkoumejte možnosti budoucího rozšíření softwaru."
-        ]
-      },
-      "tags": ["SoftwareNaMíru", "VývojSoftwaru", "SprávnýPartner", "ITSpolupráce", "Podnikání"],
-      "image": "/img/svg/business-referral.png"
+      "slug": "jak-vybrat-partnera-pro-vyvoj-softwaru",
+      "published": "2024-12-01",
+      "updated": "2026-12-02",
+      "category": "planning",
+      "icon": "users",
+      "title": "Jak vybrat správného partnera pro vývoj softwaru na míru",
+      "description": "Ceníky vypadají všechny podobně. Co ve skutečnosti odlišuje dobrého softwarového partnera od drahé chyby a na co se zeptat, než podepíšete.",
+      "tags": ["Vývoj na míru", "Výběr dodavatele"],
+      "intro": "Výběr vývojářského partnera se víc podobá najímání týmu, se kterým budete spolupracovat roky, než nákupu hotového výrobku. Kód je jen část výsledku. Stejně důležitá je komunikace, poctivost a to, co se děje po spuštění.",
+      "sections": [
+        {
+          "heading": "Začněte u vlastních cílů",
+          "text": [
+            "Než začnete porovnávat dodavatele, sepište si, jak vypadá úspěch: jaký problém má software vyřešit, kdo ho bude používat, jaký máte zhruba rozpočet a termín. S jasným cílem snadno poznáte, který partner vám rozumí a který jen prodává."
+          ]
+        },
+        {
+          "heading": "Sledujte, jak se ptají, ne jen co nabízejí",
+          "text": [
+            "Dobrý partner se na první schůzce hodně ptá – na vaše procesy, uživatele i omezení. Pokud vám někdo po deseti minutách řekne cenu, aniž by pochopil, jak vaše firma funguje, je jeho odhad jen tip."
+          ]
+        },
+        {
+          "heading": "Otázky, které stojí za to položit",
+          "list": [
+            "Kdo přesně bude na mém projektu pracovat a můžu s ním mluvit napřímo?",
+            "Jak často a v jaké podobě uvidím pokrok?",
+            "Co se stane, když se požadavky v půlce projektu změní?",
+            "Komu bude patřit zdrojový kód a data?",
+            "Jak vypadá podpora po spuštění a kolik stojí?"
+          ]
+        },
+        {
+          "heading": "Ověřte si reference a skutečnou práci",
+          "text": [
+            "Požádejte o ukázky podobných projektů a pokud možno i o kontakt na referenci. Pětiminutový telefonát s dřívějším klientem vám řekne víc než jakákoli prezentace."
+          ]
+        },
+        {
+          "heading": "Na ceně záleží, ale porovnávejte srovnatelné",
+          "text": [
+            "Nejlevnější nabídka často vynechává testování, dokumentaci nebo podporu – a tyhle náklady se později vrátí. Porovnávejte, co je v ceně, jak se řeší změny a celkové náklady za první dva až tři roky, ne jen první fakturu."
+          ]
+        }
+      ],
+      "tip": "Začněte malým placeným krokem, třeba analýzou nebo prototypem. Je to nejlevnější způsob, jak zjistit, jestli si sednete, než se zavážete k celému projektu."
+    },
+    {
+      "id": 3,
+      "slug": "software-na-miru-nebo-krabicove-reseni",
+      "published": "2026-12-02",
+      "category": "planning",
+      "icon": "layers",
+      "title": "Software na míru, nebo hotové řešení? Jak se rozhodnout",
+      "description": "Hotové nástroje jsou rychlé a levné na začátek, software na míru sedí jako ulitý. Praktický návod, jak poznat, co vaše firma opravdu potřebuje.",
+      "tags": ["Vývoj na míru", "Strategie"],
+      "intro": "Na tuhle otázku narazí dřív nebo později každá rostoucí firma. Hotový nástroj umí skoro všechno, co potřebujete – jenže to „skoro“ stojí váš tým každý týden hodiny práce. Je čas postavit něco vlastního?",
+      "sections": [
+        {
+          "heading": "Kdy je hotové řešení správná volba",
+          "text": [
+            "Pokud je váš proces standardní (účetnictví, e-mail, jednoduché CRM), je hotový produkt obvykle chytrá volba. Je k dispozici hned, stará se o něj někdo jiný a tisíce uživatelů v něm už našly chyby za vás."
+          ]
+        },
+        {
+          "heading": "Kdy se software na míru vyplatí",
+          "list": [
+            "Váš proces je to, čím se odlišujete, a obecný nástroj vás nutí ho změnit.",
+            "Tým obchází software pomocí tabulek, kopírování a ruční kontroly.",
+            "Potřebujete propojit několik systémů a žádný produkt to neumí dobře.",
+            "Licenční poplatky rostou s každým novým uživatelem a začínají bolet."
+          ]
+        },
+        {
+          "heading": "Spočítejte skryté náklady na obou stranách",
+          "text": [
+            "Hotové nástroje vypadají levně. Sečtěte ale předplatné za pět let, náklady na obcházení jejich omezení a čas, který stojí přizpůsobit proces nástroji. Software na míru stojí víc na začátku a potřebuje údržbu, ale dělá přesně to, co potřebujete, a patří vám."
+          ]
+        },
+        {
+          "heading": "Zlatá střední cesta: rozšiřte, nenahrazujte",
+          "text": [
+            "Nejlepší odpověď často není ani jeden extrém. Ponechte standardní nástroje, které fungují, a postavte kolem nich menší části na míru: propojení systémů, automatický report nebo interní aplikaci pro ten jeden proces, který je jen váš."
+          ]
+        }
+      ],
+      "tip": "Než se rozhodnete, měřte. Dva týdny si zapisujte každé „obejití“ systému, které váš tým dělá, a vynásobte hodiny tím, kolik stojí. To číslo je váš skutečný rozpočet na lepší řešení."
+    },
+    {
+      "id": 4,
+      "slug": "kolik-stoji-software-na-miru",
+      "published": "2026-12-02",
+      "category": "planning",
+      "icon": "card",
+      "title": "Kolik stojí software na míru? Co doopravdy ovlivňuje cenu",
+      "description": "Proč se odhady ceny softwaru tolik liší, co projekt prodražuje a pět praktických způsobů, jak udržet rozpočet pod kontrolou.",
+      "tags": ["Rozpočet", "Plánování"],
+      "intro": "„Záleží na tom“ je poctivá odpověď, ale moc nepomůže. Pojďme se tedy podívat, na čem to doopravdy záleží – a co můžete udělat pro to, aby byla cena předvídatelná.",
+      "sections": [
+        {
+          "heading": "Hlavní faktory ceny",
+          "list": [
+            "Rozsah: počet obrazovek, uživatelských rolí, pravidel a výjimek.",
+            "Napojení na další systémy, často nejméně předvídatelná část.",
+            "Převod dat ze starých systémů.",
+            "Požadavky na kvalitu: bezpečnost, výkon, dostupnost.",
+            "Design: funkční interní nástroj stojí méně než vyladěná aplikace pro zákazníky."
+          ]
+        },
+        {
+          "heading": "Proč se dvě nabídky mohou lišit i několikanásobně",
+          "text": [
+            "Každý dodavatel vychází z jiných předpokladů. Jeden počítá s testováním, dokumentací a nasazením, druhý je nechává na později. Jeden plánuje okrajové případy, druhý je objeví až za vaše peníze. Vždycky se ptejte, co v ceně je a co ne."
+          ]
+        },
+        {
+          "heading": "Pevná cena, nebo platba za odpracovaný čas?",
+          "text": [
+            "Pevná cena funguje, když je rozsah malý a jasně daný. U větších nebo stále se vyvíjejících projektů bývá pro obě strany férovější platit za skutečně odpracovaný čas s pravidelnými kontrolami: platíte jen za to, co vznikne, a priority můžete průběžně měnit."
+          ]
+        },
+        {
+          "heading": "Pět způsobů, jak udržet náklady pod kontrolou",
+          "list": [
+            "Začněte nejmenší verzí, která přináší skutečný užitek.",
+            "Nekompromisně prioritizujte: nutné, příjemné, později.",
+            "Mějte na své straně jednoho člověka, který umí rychle rozhodovat.",
+            "Kontrolujte pokrok často, ať se špatné odbočky zachytí včas.",
+            "Počítejte s údržbou od prvního dne. Vyjde levněji než havarijní opravy."
+          ]
+        }
+      ],
+      "tip": "Požádejte o odhad rozdělený na malé části, každou s vlastní cenou. Uvidíte, kam peníze jdou – a které části můžete odložit."
+    },
+    {
+      "id": 5,
+      "slug": "stary-system-udrzovat-modernizovat-nebo-prepsat",
+      "published": "2026-12-02",
+      "category": "operations",
+      "icon": "building",
+      "title": "Starý systém, nové problémy: udržovat, modernizovat, nebo přepsat?",
+      "description": "Vaše firma pořád běží na softwaru napsaném před lety. Jak poznat, jestli potřebuje péči, postupnou modernizaci, nebo úplnou náhradu – a neohrozit přitom provoz.",
+      "tags": ["Starší systémy", "Modernizace"],
+      "intro": "Spousta firem závisí na systému, kterému už nikdo pořádně nerozumí. Funguje – většinou – ale každá změna je riziko, původní autor je dávno pryč a lidí, kteří danou technologii znají, rok od roku ubývá.",
+      "sections": [
+        {
+          "heading": "Varovné signály",
+          "list": [
+            "Drobné změny trvají týdny a často rozbijí něco jiného.",
+            "Systém běží jen na starém operačním systému nebo zastaralém serveru.",
+            "Jeho technologie už nedostává bezpečnostní aktualizace.",
+            "Jen jeden člověk ví, jak funguje.",
+            "Nové nástroje se k němu nedají připojit."
+          ]
+        },
+        {
+          "heading": "Možnost 1: ponechat, ale starat se o něj",
+          "text": [
+            "Pokud systém dělá svou práci a jeho technologie je stále podporovaná, bývá nejlevnější cestou dobrá údržba: dokumentace, zálohy, aktualizace a testy kolem kritických částí. Získáte tím roky spolehlivého provozu."
+          ]
+        },
+        {
+          "heading": "Možnost 2: modernizovat krok za krokem",
+          "text": [
+            "Systém nahrazujte po částech, třeba nejdřív nové rozhraní a pak jeden modul za druhým, zatímco staré jádro dál běží. Je to pomalejší než přepsání, ale mnohem bezpečnější: provoz se nikdy nezastaví a každý krok přináší užitek."
+          ]
+        },
+        {
+          "heading": "Možnost 3: přepsat od nuly",
+          "text": [
+            "Úplné přepsání dává smysl, když je technologie opravdu mrtvá nebo systém už vůbec neodpovídá tomu, jak firma funguje. Pozor ale: starý systém v sobě skrývá roky pravidel a výjimek, které nikdy nikdo nesepsal. Počítejte s časem na jejich odhalení, než přejdete na nový."
+          ]
+        }
+      ],
+      "tip": "Ať zvolíte cokoli, začněte tím, že sepíšete, co současný systém doopravdy dělá. Je to nejlevnější pojistka, jakou si můžete pořídit – a první věc, o kterou si každý vývojář řekne."
+    },
+    {
+      "id": 6,
+      "slug": "jak-pripravit-zadani-softwaroveho-projektu",
+      "published": "2026-12-02",
+      "category": "planning",
+      "icon": "compass",
+      "title": "Jak připravit zadání softwarového projektu (i když nejste technik)",
+      "description": "Nepotřebujete technickou specifikaci. Zadání na jednu až dvě strany se správnými informacemi ušetří týdny dohadování. Tady je, co do něj patří.",
+      "tags": ["Plánování", "Zadání projektu"],
+      "intro": "Spousta lidí odkládá kontakt s vývojářem, protože neví, jak popsat, co potřebuje. Pravda je, že technický jazyk nepotřebujete. Stačí jasně popsat svůj problém – zbytek je naše práce.",
+      "sections": [
+        {
+          "heading": "Popište problém, ne řešení",
+          "text": [
+            "„Potřebujeme aplikaci s dashboardem“ toho moc neřekne. „Náš obchodní tým tráví dvě hodiny denně přepisováním objednávek z e-mailu do skladového systému“ řekne všechno. Začněte problémem a tím, kolik vás stojí."
+          ]
+        },
+        {
+          "heading": "Co obsahuje dobré zadání",
+          "list": [
+            "Kdo bude software používat a kolik lidí.",
+            "Hlavní úkoly, které potřebují dělat, krok za krokem.",
+            "S jakými stávajícími systémy musí spolupracovat.",
+            "Jak vypadá úspěch v číslech: ušetřené hodiny, méně chyb, rychlejší reakce.",
+            "Orientační rozpočet a případný pevný termín."
+          ]
+        },
+        {
+          "heading": "Ukažte, nejen popište",
+          "text": [
+            "Snímky obrazovky nástrojů, které dnes používáte, fotka náčrtu z tabule nebo excelová tabulka, bez které se váš tým neobejde – to vše bývá užitečnější než stránky textu. Vývojáři skutečné příklady milují."
+          ]
+        },
+        {
+          "heading": "Oddělte nutnosti od přání",
+          "text": [
+            "U každé funkce si poznamenejte, jestli je nutná, příjemná, nebo může počkat. Odhady pak budou přesnější a vy získáte prostor přizpůsobit rozsah rozpočtu, aniž byste přišli o to podstatné."
+          ]
+        }
+      ],
+      "tip": "Nečekejte na dokonalé zadání. Hrubá verze a třicetiminutový rozhovor vás posunou dál než týdny samotného ladění dokumentu."
+    },
+    {
+      "id": 7,
+      "slug": "proc-zacit-s-mvp",
+      "published": "2026-12-02",
+      "category": "growth",
+      "icon": "rocket",
+      "title": "Začněte v malém: proč by první verze měla být MVP",
+      "description": "Minimální životaschopný produkt není nedodělaná aplikace. Je to nejrychlejší cesta, jak zjistit, co uživatelé opravdu potřebují.",
+      "tags": ["MVP", "Produkt"],
+      "intro": "Velké softwarové projekty nejčastěji neselžou kvůli špatnému kódu, ale proto, že postaví něco, co nikdo nepotřebuje. MVP, minimální životaschopný produkt, je jednoduchý lék: postavte to nejmenší, co přináší skutečný užitek, dejte to do rukou skutečným uživatelům a učte se.",
+      "sections": [
+        {
+          "heading": "Co MVP je (a co není)",
+          "text": [
+            "MVP je fungující produkt se záměrně úzkým zaměřením. Dobře řeší jeden hlavní problém. Není to prototyp, který se rozpadá, ani plný produkt, na kterém se všude šetřilo."
+          ]
+        },
+        {
+          "heading": "Proč šetří peníze",
+          "text": [
+            "Každá funkce, kterou nepostavíte, je funkce, kterou nemusíte testovat, udržovat a vysvětlovat. A funkce, které přijdou na řadu potom, stavíte podle skutečné zpětné vazby, ne podle odhadů z doby před několika měsíci."
+          ]
+        },
+        {
+          "heading": "Jak vybrat, co do něj patří",
+          "list": [
+            "Sepište jeden problém, na kterém nejvíc záleží.",
+            "Vypište všechny funkce, které vás napadnou, a pak škrtněte vše, co není nutné k vyřešení toho jednoho problému.",
+            "Ruční postupy klidně ponechte, kde jsou levné; automatizace může přijít později.",
+            "Předem si určete, jak budete měřit úspěch."
+          ]
+        },
+        {
+          "heading": "Co přijde po spuštění",
+          "text": [
+            "Sledujte, jak lidé produkt skutečně používají, a mluvte s nimi. Překvapí vás, které funkce nikomu nechybí a o kterou drobnost si říká každý. To je váš plán pro druhou verzi."
+          ]
+        }
+      ],
+      "tip": "Pokud vás první verze trochu neznervózňuje tím, jak je jednoduchá, je pravděpodobně příliš velká."
+    },
+    {
+      "id": 8,
+      "slug": "proc-je-udrzba-softwaru-nutnost",
+      "published": "2026-12-02",
+      "category": "operations",
+      "icon": "gauge",
+      "title": "Proč údržba softwaru není volitelná",
+      "description": "Software se neopotřebovává jako stroj, ale svět kolem něj se mění každý den. Co údržba doopravdy obnáší a co se stane, když se vynechá.",
+      "tags": ["Údržba", "Bezpečnost"],
+      "intro": "Jakmile projekt běží, svádí to brát ho jako hotový. Jenže prohlížeče se aktualizují, operační systémy mění, objevují se bezpečnostní díry a vaše firma se dál vyvíjí. Software, o který se nikdo nestará, pomalu přestává zapadat do světa, ve kterém běží.",
+      "sections": [
+        {
+          "heading": "Co údržba doopravdy zahrnuje",
+          "list": [
+            "Bezpečnostní aktualizace softwaru a knihoven, které používá.",
+            "Kompatibilitu s novými prohlížeči, zařízeními a operačními systémy.",
+            "Monitoring, zálohy a kontrolu, že se ze záloh dá obnovit.",
+            "Opravy chyb, které se ukážou až při skutečném používání.",
+            "Drobná vylepšení podle toho, jak se mění vaše procesy."
+          ]
+        },
+        {
+          "heading": "Co stojí ji vynechat",
+          "text": [
+            "Zanedbaný software se málokdy porouchá najednou. Postupně chátrá: o kousek pomalejší, o pár chyb víc, propojení, které přestane fungovat po aktualizaci u partnera. A jednoho dne už aktualizace není možná bez přepsání půlky systému – a z malého pravidelného nákladu se stane velký havarijní projekt."
+          ]
+        },
+        {
+          "heading": "Bezpečnost je ten největší důvod",
+          "text": [
+            "Většina útoků na malé firmy nemíří přímo na ně. Útočníci automaticky a ve velkém zneužívají známé zranitelnosti v neaktualizovaném softwaru. Aktuální software zavírá právě ty dveře, které útočníci zkoušejí jako první."
+          ]
+        },
+        {
+          "heading": "Kolik údržby potřebujete?",
+          "text": [
+            "Záleží na tom, jak kritický software je. Malý interní nástroj možná stačí zkontrolovat jednou za pár měsíců; systém, na který se spoléhají vaši zákazníci, potřebuje pravidelné aktualizace a monitoring. Klíčové je domluvit se na tom předem, ne až po prvním výpadku."
+          ]
+        }
+      ],
+      "tip": "Položte si otázku: kdyby tento systém zítra ráno přestal fungovat, kolik by nás to stálo za den? To číslo vám řekne, jak vážně brát jeho údržbu."
+    },
+    {
+      "id": 9,
+      "slug": "znamky-ze-vase-firma-potrebuje-automatizaci",
+      "published": "2026-12-02",
+      "category": "growth",
+      "icon": "sparkle",
+      "title": "7 znamení, že je vaše firma připravená na automatizaci",
+      "description": "Kopírování, tabulky a ruční kontroly každý týden potichu spolykají hodiny. Sedm znamení, že by se automatizace části vaší práce zaplatila sama.",
+      "tags": ["Automatizace", "Efektivita"],
+      "intro": "Automatizace není o robotech ani o nahrazování lidí. Ve většině firem jde o nudnou práci: data zadávaná dvakrát, reporty skládané ručně, stejný e-mail odesílaný každý pátek. Takhle poznáte, že je čas.",
+      "sections": [
+        {
+          "heading": "Sedm znamení",
+          "list": [
+            "Váš tým přepisuje stejná data mezi dvěma nebo více systémy.",
+            "Někdo každý týden tráví hodiny skládáním stejného reportu.",
+            "Chyby vznikají překlepy a zapomenutými kroky, ne těžkými rozhodnutími.",
+            "Práce se zastaví, když je jeden konkrétní člověk na dovolené.",
+            "Zákazníci čekají na odpovědi, které už někde ve vašich systémech jsou.",
+            "Váháte s růstem, protože víc zákazníků by znamenalo víc ruční práce.",
+            "Váš nejdůležitější proces žije v tabulce s tuctem listů."
+          ]
+        },
+        {
+          "heading": "Kde začít",
+          "text": [
+            "Vyberte úkol, který se často opakuje, řídí se jasnými pravidly a lidi otravuje. Změřte, jak dlouho dnes trvá. To je váš výchozí bod – a obvykle i překvapivě silný argument pro investici."
+          ]
+        },
+        {
+          "heading": "Malé automatizace, velký efekt",
+          "text": [
+            "Velký systém potřebujete málokdy. Propojení dvou nástrojů, automatické vytvoření dokumentu nebo upozornění, když se něco změní, dokáže ušetřit několik hodin týdně. Malé úspěchy navíc budují důvěru pro větší projekty."
+          ]
+        },
+        {
+          "heading": "Co (zatím) neautomatizovat",
+          "text": [
+            "Procesy, které se mění každý měsíc nebo závisí na lidském úsudku, nejsou dobří kandidáti. Nejdřív je ustalte, pak automatizujte. Automatizací chaotického procesu získáte jen rychlejší chaos."
+          ]
+        }
+      ],
+      "tip": "Položte týmu jednu otázku: „Kterou část vašeho týdne by podle vás zvládl stroj?“ Odpovědi bývají ten nejlepší seznam úkolů pro automatizaci."
+    },
+    {
+      "id": 10,
+      "slug": "zaklady-zabezpeceni-pro-male-firmy",
+      "published": "2026-12-02",
+      "category": "operations",
+      "icon": "shield",
+      "title": "Základy zabezpečení, které by měla mít každá malá firma",
+      "description": "K rozumnému zabezpečení nepotřebujete bezpečnostní oddělení. Praktická opatření, která zastaví nejčastější útoky na malé firmy.",
+      "tags": ["Bezpečnost", "Malé firmy"],
+      "intro": "Malé firmy si často myslí, že jsou pro útočníky příliš malé. Útočníci takhle neuvažují: používají automatické nástroje, které hledají jakékoli slabé místo. Dobrá zpráva je, že hrstka základních opatření zastaví většinu běžných útoků.",
+      "sections": [
+        {
+          "heading": "To nejdůležitější",
+          "list": [
+            "Zapněte dvoufázové ověření pro e-mail, cloudové služby a administrátorské účty.",
+            "Používejte správce hesel místo opakování stejných hesel.",
+            "Udržujte operační systémy, aplikace a doplňky aktuální.",
+            "Zálohujte důležitá data automaticky – a zkoušejte z nich obnovovat.",
+            "Dávejte lidem jen přístupy, které opravdu potřebují, a při odchodu je rušte.",
+            "Používejte HTTPS na všech webech a webových aplikacích.",
+            "Buďte podezíraví k naléhavým e-mailům, které chtějí platbu nebo přihlašovací údaje."
+          ]
+        },
+        {
+          "heading": "Zálohy: záchranná síť, kterou nikdo netestuje",
+          "text": [
+            "Záloha, ze které jste nikdy nic neobnovili, je naděje, ne záloha. Jednou či dvakrát ročně zkuste obnovit něco skutečného. Jen tak budete vědět, že se z ransomwaru nebo nechtěného smazání opravdu dostanete."
+          ]
+        },
+        {
+          "heading": "Počítá se i váš vlastní software",
+          "text": [
+            "Pokud máte aplikaci nebo web na míru, jeho knihovny potřebují aktualizace stejně jako váš notebook. Zeptejte se svého vývojáře, jak se řeší bezpečnostní aktualizace a jak rychle se opravují kritické zranitelnosti."
+          ]
+        },
+        {
+          "heading": "Lidé jsou součástí zabezpečení",
+          "text": [
+            "Většina incidentů začíná přesvědčivým e-mailem. Krátký rozhovor s týmem o phishingu – jak vypadá a že je v pořádku se před kliknutím zeptat – patří k nejlevnějším investicím do bezpečnosti."
+          ]
+        }
+      ],
+      "tip": "Zapněte si ještě dnes dvoufázové ověření u e-mailu. Zabere to deset minut a ochrání účet, přes který se dají obnovit všechny ostatní."
     }
   ]
 }

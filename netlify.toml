@@ -1,6 +1,7 @@
 # Build settings in this file override the ones in the Netlify dashboard.
-# The build type-checks, runs Vite, then scripts/generate-pages.js, which writes
-# the per-language pages, sitemap.xml and _redirects into build/.
+# The build type-checks, runs Vite (browser bundle + prerenderer), then
+# scripts/generate-pages.js, which writes the prerendered per-language pages,
+# sitemap.xml and _redirects into build/.
 [build]
   command = "npm run build"
   publish = "build"
@@ -8,3 +9,23 @@
 [build.environment]
   # Vite 6 and React Router 7 need Node 20+; 22 is the current LTS line.
   NODE_VERSION = "22"
+
+# Vite gives script/style files a content hash in their name (index-AbC123.js),
+# so browsers can keep them for a year; a new build uses new names.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

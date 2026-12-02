@@ -14,6 +14,13 @@ const Wrap = styled.div<{ $visible: boolean; $delay: number }>`
   }
 `;
 
+// Off for the first page of a visit when the HTML was prerendered (the
+// content is already on screen); turned on after the first navigation.
+let animate = true;
+export const setRevealAnimation = (on: boolean) => {
+  animate = on;
+};
+
 interface RevealProps {
   children: ReactNode;
   delay?: number;
@@ -21,14 +28,15 @@ interface RevealProps {
 }
 
 /**
- * Fades content up when it scrolls into view. Content is always in the DOM
+ * Fades content up when it scrolls into view (from the second page of a visit
+ * on; see setRevealAnimation). Content is always in the DOM
  * (search engines see it); only its opacity changes. Without
  * IntersectionObserver, or with reduced motion, it is simply shown.
  */
 const Reveal = ({ children, delay = 0, className }: RevealProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(
-    () => typeof window === "undefined" || !("IntersectionObserver" in window)
+    () => !animate || typeof window === "undefined" || !("IntersectionObserver" in window)
   );
 
   useEffect(() => {

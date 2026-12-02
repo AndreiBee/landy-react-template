@@ -1,0 +1,5 @@
+{
+  "_readme": "Real quotes from real clients only, used with their permission. Add one object per quote in each language; the section on the home page appears automatically once there is at least one. Example: { \"quote\": \"...\", \"name\": \"Jane Smith\", \"role\": \"IT Manager\", \"company\": \"Example Ltd.\" }",
+  "en": [],
+  "cs": []
+}

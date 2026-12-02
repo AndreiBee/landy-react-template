@@ -1,10 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import styled, { keyframes } from "styled-components";
 import { theme } from "../../styles/theme";
 import PageMeta from "../../components/PageMeta";
 import HomeContent from "../../content/HomeContent.json";
-import BlogContent from "../../content/BlogPageContent.json";
 import { getLanguage } from "../../translation";
 import { useLocalizedPath } from "../../common/utils/localize";
 import { Container, Section, SectionHeader, Eyebrow, Lead, Card, Grid, IconBadge } from "../../components/ui/layout";
@@ -12,7 +10,10 @@ import { ButtonLink, ButtonRow } from "../../components/ui/Button";
 import Icon, { IconName } from "../../components/ui/Icon";
 import Reveal from "../../components/ui/Reveal";
 import ClientLogos from "../../components/sections/ClientLogos";
+import Testimonials from "../../components/sections/Testimonials";
 import CtaBand from "../../components/sections/CtaBand";
+import ArticleCard from "../../components/blog/ArticleCard";
+import { getArticles } from "../../components/blog/articles";
 
 const { color, bp, radius, shadow } = theme;
 
@@ -304,57 +305,12 @@ const BlogHead = styled.div`
   }
 `;
 
-const ArticleCard = styled(Card)`
-  overflow: hidden;
-  height: 100%;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: ${shadow.md};
-  }
-
-  img {
-    width: 100%;
-    aspect-ratio: 16 / 8;
-    object-fit: contain;
-    padding: 20px;
-    background: linear-gradient(135deg, ${color.tint}, #fff);
-  }
-
-  a {
-    display: grid;
-    gap: 10px;
-    padding: 24px 26px 28px;
-    color: inherit;
-  }
-
-  h3 {
-    font-size: 1.2rem;
-  }
-
-  p {
-    font-size: 0.97rem;
-  }
-`;
-
-const ReadMore = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-  font-weight: 700;
-  color: ${color.brand};
-`;
-
 const Home = () => {
   const { t, i18n } = useTranslation();
   const lang = getLanguage(i18n.language);
   const lp = useLocalizedPath();
   const c = HomeContent[lang];
-  const articles = BlogContent[lang].slice(0, 2);
+  const articles = getArticles(lang).slice(0, 3);
 
   return (
     <>
@@ -496,6 +452,9 @@ const Home = () => {
         </Container>
       </Section>
 
+      {/* Shown only once real client quotes are added to Testimonials.json */}
+      <Testimonials />
+
       <Section>
         <Container>
           <Reveal>
@@ -509,19 +468,10 @@ const Home = () => {
               </ButtonLink>
             </BlogHead>
           </Reveal>
-          <Grid $cols={2}>
+          <Grid $cols={3}>
             {articles.map((article, i) => (
-              <Reveal key={article.id} delay={i * 100}>
-                <ArticleCard>
-                  <img src={article.image} alt="" loading="lazy" />
-                  <Link to={`${lp("/blog")}#article-${article.id}`}>
-                    <h3>{article.title}</h3>
-                    <p>{article.description}</p>
-                    <ReadMore>
-                      {t("readArticle")} <Icon name="arrowRight" size={16} strokeWidth={2.2} />
-                    </ReadMore>
-                  </Link>
-                </ArticleCard>
+              <Reveal key={article.id} delay={i * 90}>
+                <ArticleCard article={article} />
               </Reveal>
             ))}
           </Grid>

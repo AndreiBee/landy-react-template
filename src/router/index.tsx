@@ -1,4 +1,4 @@
-import { ComponentType, lazy, Suspense, useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Footer from "../components/Footer";
@@ -8,20 +8,13 @@ import ScrollToTop from "../components/ScrollToTop";
 import { Language, preferredLanguage, SUPPORTED_LANGUAGES } from "../translation";
 import { localizePath } from "../common/utils/localize";
 
-type PageModule = { default: ComponentType };
+import { getPage } from "./pageLoader";
 
-// Vite bundles each page as its own chunk; this maps "Home" -> loader.
-const pageModules = import.meta.glob<PageModule>("../pages/*/index.tsx");
-
-const loadPage = (component: string) => {
-  const loader = pageModules[`../pages/${component}/index.tsx`];
-  if (!loader) throw new Error(`Page component "${component}" not found in src/pages`);
-  return lazy(loader);
+/** Renders a page by component name (preloaded if available, else lazy). */
+const Page = ({ name }: { name: string }) => {
+  const Component = getPage(name);
+  return <Component />;
 };
-
-// Create the lazy page components once, not on every render.
-const pages = routes.map((route) => ({ ...route, Component: loadPage(route.component) }));
-const NotFound = loadPage("NotFound");
 
 const isLanguage = (value: string | undefined): value is Language =>
   SUPPORTED_LANGUAGES.includes(value as Language);
@@ -36,7 +29,7 @@ const UnprefixedPath = () => {
   const path = pathname === "/home" ? "/" : pathname.replace(/\/+$/, "") || "/";
   const known = routes.some((route) => route.path === path);
 
-  if (!known) return <NotFound />;
+  if (!known) return <Page name="NotFound" />;
   return <Navigate replace to={`${localizePath(preferredLanguage(), path)}${search}${hash}`} />;
 };
 
@@ -63,14 +56,15 @@ const LanguageRoutes = () => {
   return (
     <>
       <Routes>
-        {pages.map(({ key, path, Component }) =>
+        {routes.map(({ key, path, component }) =>
           path === "/" ? (
-            <Route key={key} index element={<Component />} />
+            <Route key={key} index element={<Page name={component} />} />
           ) : (
-            <Route key={key} path={path.slice(1)} element={<Component />} />
+            <Route key={key} path={path.slice(1)} element={<Page name={component} />} />
           )
         )}
-        <Route path="*" element={<NotFound />} />
+        <Route path="blog/:slug" element={<Page name="BlogArticle" />} />
+        <Route path="*" element={<Page name="NotFound" />} />
       </Routes>
     </>
   );

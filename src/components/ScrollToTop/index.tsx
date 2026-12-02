@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { stripLanguage } from "../../common/utils/localize";
+import { setRevealAnimation } from "../ui/Reveal";
 
 /**
  * - New page: scroll to the top.
@@ -11,6 +12,16 @@ import { stripLanguage } from "../../common/utils/localize";
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   const page = stripLanguage(pathname);
+  const firstPage = useRef(true);
+
+  // After the first page, content fades in as it scrolls into view.
+  useEffect(() => {
+    if (firstPage.current) {
+      firstPage.current = false;
+    } else {
+      setRevealAnimation(true);
+    }
+  }, [page]);
 
   useEffect(() => {
     if (!hash) {

@@ -1,52 +1,52 @@
 {
   "home": {
     "en": {
-      "title": "Arvion | Custom Software Development & Support",
-      "description": "Arvion builds, maintains and supports custom business software. A reliable software partner for companies in the US and Europe."
+      "title": "Custom Software Development & Support | Arvion",
+      "description": "Arvion designs, builds and maintains custom software for businesses in the US and Europe. Work directly with the developers, in English or Czech."
     },
     "cs": {
-      "title": "Arvion | Vývoj a správa softwaru na míru",
-      "description": "Arvion vyvíjí, spravuje a podporuje firemní software na míru. Spolehlivý softwarový partner pro firmy v Česku i zahraničí."
+      "title": "Vývoj softwaru na míru a správa IT systémů | Arvion",
+      "description": "Arvion navrhuje, vyvíjí a spravuje software na míru pro firmy v Česku i zahraničí. Komunikujete přímo s vývojáři. Sídlíme v Praze."
     }
   },
   "about": {
     "en": {
-      "title": "About Us | Arvion",
-      "description": "Meet Arvion, a young team passionate about technology, building efficient software that helps our clients grow."
+      "title": "About Us – Software Development Team in Prague | Arvion",
+      "description": "Arvion is a young software team from Prague building custom software for companies and organisations. Long-term partnerships, honest communication."
     },
     "cs": {
-      "title": "O nás | Arvion",
-      "description": "Poznejte Arvion – mladý tým nadšený pro technologie, který vytváří efektivní software pro růst našich klientů."
+      "title": "O nás – softwarový tým z Prahy | Arvion",
+      "description": "Arvion je mladý softwarový tým z Prahy, který vyvíjí software na míru pro firmy a organizace. Dlouhodobá spolupráce a otevřená komunikace."
     }
   },
   "career": {
     "en": {
-      "title": "Careers | Arvion",
-      "description": "Join Arvion. We're hiring software developers and project managers to build innovative software for our clients."
+      "title": "Careers – Software Developer & Project Manager Jobs | Arvion",
+      "description": "Join Arvion in Prague or remotely. We're hiring a software developer and a project manager. Meaningful projects, flexible hours, room to grow."
     },
     "cs": {
-      "title": "Kariéra | Arvion",
-      "description": "Přidejte se k Arvionu. Hledáme softwarové vývojáře a projektové manažery pro vývoj inovativního softwaru."
+      "title": "Kariéra – vývojář a projektový manažer | Arvion",
+      "description": "Přidej se k Arvionu v Praze nebo na dálku. Hledáme softwarového vývojáře a projektového manažera. Smysluplné projekty a flexibilní pracovní doba."
     }
   },
   "blog": {
     "en": {
-      "title": "Blog | Arvion",
-      "description": "Articles from the Arvion team about software development, maintenance and running business IT."
+      "title": "Blog – Practical Advice on Software | Arvion",
+      "description": "Practical articles on custom software: what it costs, choosing a partner, MVPs, legacy systems, maintenance, security and automation."
     },
     "cs": {
-      "title": "Blog | Arvion",
-      "description": "Články týmu Arvion o vývoji a údržbě softwaru a o firemním IT."
+      "title": "Blog – praktické rady ze světa softwaru | Arvion",
+      "description": "Praktické články o softwaru na míru: kolik stojí, jak vybrat partnera, MVP, starší systémy, údržba, bezpečnost a automatizace."
     }
   },
   "contact": {
     "en": {
-      "title": "Contact Us | Arvion",
-      "description": "Get in touch with Arvion for a consultation, a custom software project or technical support."
+      "title": "Contact Us – Start Your Software Project | Arvion",
+      "description": "Tell us about your software project, a system that needs help, or ask a question. Write to Arvion via the form or by email."
     },
     "cs": {
-      "title": "Kontakt | Arvion",
-      "description": "Kontaktujte Arvion – konzultace, vývoj softwaru na míru nebo technická podpora."
+      "title": "Kontakt – začněte svůj softwarový projekt | Arvion",
+      "description": "Napište nám o svém projektu, systému, který potřebuje pomoc, nebo se jen zeptejte. Kontaktujte Arvion přes formulář nebo e-mailem."
     }
   },
   "price": {
