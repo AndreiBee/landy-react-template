@@ -1,59 +1,72 @@
 {
-  "_readme": "Quotes from real clients, shown with their consent (first name + surname initial). The home page section shows the quotes of the current language and hides itself when the list is empty. Fields: quote, name, optional role and company.",
+  "_readme": "Quotes from real clients, shown with their consent (first name + surname initial). Each language shows its own quotes; the home page section hides itself when the list is empty. Fields: quote, name, rating (1-5, shown as stars), optional role and company.",
   "en": [
     {
       "quote": "Excellent IT company with a professional approach to customer service. Communication is clear, and they genuinely care about delivering quality solutions. Highly recommended.",
-      "name": "Michael B."
+      "name": "Michael B.",
+      "rating": 5
     },
     {
       "quote": "Working with Arvion has been a pleasure. Their team is responsive, knowledgeable and always willing to find the best solution for the customer.",
-      "name": "Daniel F."
+      "name": "Daniel F.",
+      "rating": 5
     },
     {
       "quote": "Reliable IT partner with great technical expertise. What I appreciate most is their ability to explain complex technical matters in an understandable way.",
-      "name": "Thomas W."
+      "name": "Thomas W.",
+      "rating": 5
     },
     {
       "quote": "Very professional team. Quick communication, individual approach and great attention to detail. Definitely a company worth working with.",
-      "name": "Sarah M."
+      "name": "Sarah M.",
+      "rating": 5
     },
     {
       "quote": "Arvion stands out for its customer-oriented approach. They take the time to understand your requirements rather than simply offering generic solutions.",
-      "name": "Robert C."
+      "name": "Robert C.",
+      "rating": 5
     },
     {
       "quote": "Great experience overall. Friendly communication, competent people and a responsible approach to their work. Would happily recommend their services.",
-      "name": "Emma R."
+      "name": "Emma R.",
+      "rating": 5
     },
     {
       "quote": "It's refreshing to work with an IT company that values long-term customer relationships. Professional, transparent and dependable.",
-      "name": "Peter A."
+      "name": "Peter A.",
+      "rating": 5
     }
   ],
   "cs": [
     {
       "quote": "Skvělá IT společnost s profesionálním přístupem k zákazníkům. Oceňuji především rychlou komunikaci, ochotu a kvalitu poskytovaných služeb.",
-      "name": "Martin D."
+      "name": "Martin D.",
+      "rating": 5
     },
     {
       "quote": "Velmi dobrá zkušenost. Individuální přístup, vstřícné jednání a snaha najít řešení, které zákazníkovi skutečně vyhovuje. Doporučuji.",
-      "name": "Jana N."
+      "name": "Jana N.",
+      "rating": 5
     },
     {
       "quote": "Spolehlivý partner v oblasti IT. Výborná komunikace, odborné znalosti a férové jednání. Takto by měla spolupráce fungovat.",
-      "name": "Petr K."
+      "name": "Petr K.",
+      "rating": 5
     },
     {
       "quote": "Na společnosti Arvion oceňuji především lidský přístup a profesionalitu. Technickým záležitostem rozumí a dokážou je srozumitelně vysvětlit.",
-      "name": "Lukáš P."
+      "name": "Lukáš P.",
+      "rating": 5
     },
     {
       "quote": "Maximální spokojenost s přístupem k zákazníkovi. Ochotný tým, který se snaží věci skutečně vyřešit, nikoliv pouze odbavit požadavek.",
-      "name": "Veronika Č."
+      "name": "Veronika Č.",
+      "rating": 5
     },
     {
       "quote": "Příjemná spolupráce a férový přístup. Je vidět, že jim záleží nejen na kvalitě odvedené práce, ale také na dlouhodobé spokojenosti zákazníků.",
-      "name": "Michal H."
+      "name": "Michal H.",
+      "rating": 5
     }
   ]
 }

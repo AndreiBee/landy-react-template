@@ -64,5 +64,8 @@
   "cat_operations": "Running software",
   "cat_growth": "Growth & efficiency",
   "testimonialsEyebrow": "Testimonials",
-  "testimonialsTitle": "What our clients say"
+  "testimonialsTitle": "What our clients say",
+  "ratingLabel": "Rated {{rating}} out of 5",
+  "pauseTestimonials": "Pause",
+  "playTestimonials": "Play"
 }

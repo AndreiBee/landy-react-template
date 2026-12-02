@@ -66,5 +66,8 @@
   "cat_operations": "Provoz softwaru",
   "cat_growth": "Růst a efektivita",
   "testimonialsEyebrow": "Reference",
-  "testimonialsTitle": "Co o nás říkají klienti"
+  "testimonialsTitle": "Co o nás říkají klienti",
+  "ratingLabel": "Hodnocení {{rating}} z 5",
+  "pauseTestimonials": "Pozastavit",
+  "playTestimonials": "Spustit"
 }
